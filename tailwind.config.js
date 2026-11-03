@@ -7,7 +7,12 @@ module.exports = {
   ],
   presets: [require("nativewind/preset")],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#2563eb",
+        background: "#ffffff",
+      },
+    },
   },
   plugins: [],
 }
