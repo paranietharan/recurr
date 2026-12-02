@@ -25,7 +25,16 @@ export default function Index() {
         </Pressable>
       </Link>
 
-      <Link href="/subscriptions/spotify">Spotify subscription</Link>
+      <Link href={{
+        pathname: "/subscriptions/[id]",
+        params: { id: "123" },
+      }}>
+        Spotify subscription
+      </Link>
+
+      <Link href="/subscriptions/claude">
+        Claude subscription
+      </Link>
     </SafeAreaView>
   );
 }
