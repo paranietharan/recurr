@@ -2,28 +2,53 @@ import { clsx } from "clsx";
 import { Tabs } from 'expo-router';
 import { tabs } from '../../../contants/data';
 import { Image, type ImageSourcePropType, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { colors, components } from "../../../contants/theme";
 
 type TabIconProps = {
   focused: boolean;
   icon: ImageSourcePropType;
 };
 
-function TabIcon({ focused, icon }: TabIconProps) {
-  return (
-    <View className="tabs-icon">
-      <View className={clsx('tabs-pill', focused && 'tabs-active')}>
-        <Image source={icon} resizeMode="contain" className="tabs-glyph" />
-      </View>
-    </View>
-  );
-}
+const tabBar = components.tabBar
 
 const TabLayout = () => {
+  const insets = useSafeAreaInsets();
+
+  function TabIcon({ focused, icon }: TabIconProps) {
+    return (
+      <View className="tabs-icon">
+        <View className={clsx('tabs-pill', focused && 'tabs-active')}>
+          <Image source={icon} resizeMode="contain" className="tabs-glyph" />
+        </View>
+      </View>
+    );
+  }
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarShowLabel: false,
         tabBarActiveTintColor: '#e91e63',
+        tabBarStyle: {
+          position: "absolute",
+          bottom: Math.max(insets.bottom, tabBar.horizontalInset),
+          height: tabBar.height,
+          marginHorizontal: tabBar.horizontalInset,
+          borderRadius: tabBar.radius,
+          backgroundColor: colors.primary,
+          borderWidth: 0,
+          elevation: 0,
+        },
+        tabBarItemStyle: {
+          paddingVertical: tabBar.height / 2 - tabBar.iconFrame / 1.6
+        },
+        tabBarIconStyle: {
+          width: tabBar.iconFrame,
+          height: tabBar.iconFrame,
+          alignItems: 'center',
+        }
       }}
     >
       {
