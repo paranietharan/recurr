@@ -9,7 +9,7 @@ const SafeAreaView = styled(RNSafeAreaView)
 export default function Index() {
   return (
     <SafeAreaView className="flex-1 items-center justify-center bg-background px-4">
-      <Text className="mb-6 text-2xl font-bold text-gray-900">
+      <Text className="mb-6 text-2xl text-gray-900 font-sans-extrabold">
         Welcome to Recurr!
       </Text>
 
@@ -27,17 +27,6 @@ export default function Index() {
             Sign Up
           </Text>
         </Pressable>
-      </Link>
-
-      <Link href={{
-        pathname: "/subscriptions/[id]",
-        params: { id: "123" },
-      }}>
-        Spotify subscription
-      </Link>
-
-      <Link href="/subscriptions/claude">
-        Claude subscription
       </Link>
     </SafeAreaView>
   );
